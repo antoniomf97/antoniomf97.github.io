@@ -1,6 +1,6 @@
 ---
-/* Home page (About). The text below is yours to write; news, interests and
-   selected papers come from the YAML files in src/data/. */
+/* Home page (About). The about text, news, interests and selected papers all
+   come from the YAML files in src/data/. */
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationItem from '../components/PublicationItem.astro';
@@ -25,15 +25,11 @@ const formatDate = (date: Date) =>
 <BaseLayout>
   <section class="section">
     <h1 class="page-title">About</h1>
-    <div class="prose about">
-      <p>
-        [Two or three sentences: your current position, where you work, and the main question your research
-        tries to answer.]
-      </p>
-      <p>
-        [A second short paragraph: your background and methods, who you work with, and what you are open to:
-        collaborations, students, positions.]
-      </p>
+    <div class="prose page-intro">
+      {/* set:html lets links written in the YAML work; only put your own text there */}
+      {profile.about.map((paragraph) => (
+        <p set:html={paragraph} />
+      ))}
     </div>
     {
       profile.interests.length > 0 && (
@@ -53,8 +49,10 @@ const formatDate = (date: Date) =>
         <h2 class="section-title">News</h2>
         <ul class="news">
           {news.map((item) => (
-            <li>
-              <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time>
+            <li class="dot-row">
+              <time class="dot" datetime={item.date.toISOString().slice(0, 10)}>
+                {formatDate(item.date)}
+              </time>
               <span>{item.url ? <a href={item.url}>{item.text}</a> : item.text}</span>
             </li>
           ))}
@@ -68,7 +66,9 @@ const formatDate = (date: Date) =>
       <section class="section">
         <div class="section-head">
           <h2 class="section-title">Selected publications</h2>
-          <a href="/publications/">All publications →</a>
+          <a class="tall-link" href="/publications/">
+            <span>All publications →</span>
+          </a>
         </div>
         {selected.map((pub) => (
           <PublicationItem pub={pub} highlight={highlight} showTeaser />
@@ -79,10 +79,6 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 
 <style>
-  .about {
-    margin-top: 16px;
-  }
-
   .interests {
     display: flex;
     flex-wrap: wrap;
@@ -110,7 +106,7 @@ const formatDate = (date: Date) =>
   }
 
   .news time {
-    flex: 0 0 96px;
+    flex: 0 0 104px;
     font-size: 14px;
     line-height: 1.7;
     color: var(--color-muted);
@@ -129,6 +125,7 @@ const formatDate = (date: Date) =>
     margin-bottom: 0;
   }
 
+  /* 44px tall click area; the hover highlight hugs the text (.tall-link, base.css). */
   .section-head a {
     display: inline-flex;
     align-items: center;

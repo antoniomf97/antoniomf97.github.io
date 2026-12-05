@@ -31,17 +31,20 @@ Personal academic website of António Fernandes: https://antoniomf97.github.io
 
 ## Where things live
 - `src/data/*.yaml`: content (profile, news, publications). Fields are defined
-  in `src/content.config.ts`.
-- `src/pages/`: one file per page. The bio text is in `index.astro`.
+  in `src/content.config.ts`. The bio text is `about` in `profile.yaml`.
+- `src/pages/`: one file per page.
 - `src/layouts/BaseLayout.astro`: shared frame (head, sidebar, nav, footer).
 - `src/components/`: Sidebar, Nav, PublicationItem, Icon.
-- `src/styles/global.css`: design tokens (colours, fonts, radii) + shared classes.
+- `src/styles/`: `tokens.css` (colours light/dark, fonts, radii, spacing, fade time),
+  `base.css` (plain HTML elements, links, focus), `components.css` (classes used on
+  several pages). `global.css` only imports these three.
 - `public/`: files served as-is (photo in `public/images/`, PDFs in `public/files/`).
 
 ## Conventions
 - Content goes in YAML, not hard-coded in pages. New list-type content
   (talks, teaching, projects) gets its own collection in `content.config.ts`.
-- Use the CSS variables from `global.css`; keep component styles scoped.
+- Use the CSS variables from `tokens.css`; keep single-component styles scoped in the
+  `.astro` file, and put a class in `components.css` once a second page needs it.
 - Desktop first; the mobile layout comes later (mockups exist).
 - Accessibility: real links and buttons, click targets ≥ 44 px,
   text contrast ≥ 4.5:1, visible keyboard focus.

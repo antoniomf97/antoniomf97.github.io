@@ -1,16 +1,104 @@
 ---
+/* Teaching page: courses from src/data/teaching.yaml, in the order written there. */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const courses = (await getCollection('teaching'))
+  .sort((a, b) => Number(a.id) - Number(b.id))
+  .map((entry) => entry.data);
 ---
 
 <BaseLayout title="Teaching">
   <h1 class="page-title">Teaching</h1>
-  <div class="prose intro">
-    <p>[Courses you have taught or assisted, with institution, role and years.]</p>
-  </div>
+
+  {
+    courses.length > 0 ? (
+      <ul class="courses">
+        {courses.map((course) => (
+          <li class="course">
+            <div class="main">
+              <h2 class="course-title">
+                {course.url ? (
+                  <a href={course.url} target="_blank" rel="noopener">
+                    {course.course}
+                  </a>
+                ) : (
+                  course.course
+                )}
+              </h2>
+              <p class="muted">
+                {course.role} · {course.institution}
+              </p>
+              {course.description && <p class="description">{course.description}</p>}
+            </div>
+            <ul class="periods" aria-label="When I taught it">
+              {course.periods.map((p) => (
+                <li class="period dot">
+                  {p.url ? (
+                    <a href={p.url} target="_blank" rel="noopener">
+                      {p.term}
+                    </a>
+                  ) : (
+                    p.term
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted page-intro">Nothing here yet.</p>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .intro {
-    margin-top: 16px;
+  .courses {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* One row per course: details on the left, periods on the right. */
+  .course {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+    font-size: 15px;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .course-title {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  /* The periods, one per line. */
+  .periods {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 0 0;
+    list-style: none;
+  }
+
+  /* Each period has a blue dot before it (.dot, components.css). */
+  .period {
+    font-size: 14px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
   }
 </style>

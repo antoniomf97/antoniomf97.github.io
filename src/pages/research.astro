@@ -1,16 +1,93 @@
 ---
+/* Research page: intro and themes from src/data/research.yaml. Each theme can
+   list papers by their exact title in src/data/publications.yaml. */
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+
+const research = (await getEntry('research', 'research'))!.data;
+const profile = (await getEntry('profile', 'profile'))!.data;
+const highlight = [profile.name, ...profile.aliases];
+const pubs = (await getCollection('publications')).map((entry) => entry.data);
+
+// Look up each theme's papers; stop the build with a clear message if a title
+// doesn't match, so a typo never silently hides a paper.
+const themes = research.themes.map((theme) => ({
+  ...theme,
+  pubs: theme.papers.map((title) => {
+    const pub = pubs.find((p) => p.title === title);
+    if (!pub) {
+      throw new Error(
+        `research.yaml: the theme "${theme.title}" lists a paper that is not in publications.yaml: "${title}"`,
+      );
+    }
+    return pub;
+  }),
+}));
 ---
 
 <BaseLayout title="Research">
   <h1 class="page-title">Research</h1>
-  <div class="prose intro">
-    <p>[Describe your main research themes here: one short section per theme, with key papers and figures.]</p>
-  </div>
+
+  {
+    research.intro.length > 0 && (
+      <div class="prose page-intro">
+        {/* set:html lets links written in the YAML work; only put your own text there */}
+        {research.intro.map((paragraph) => (
+          <p set:html={paragraph} />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    themes.map((theme) => (
+      <section class="theme">
+        <h2 class="section-title">{theme.title}</h2>
+        <div class="theme-body">
+          {theme.image && <img class="theme-image" src={theme.image} alt="" loading="lazy" />}
+          <div class="prose">
+            <p set:html={theme.description} />
+          </div>
+        </div>
+        {theme.pubs.length > 0 && (
+          <div class="papers">
+            <span class="eyebrow">Related papers</span>
+            {theme.pubs.map((pub) => (
+              <PublicationItem pub={pub} highlight={highlight} />
+            ))}
+          </div>
+        )}
+      </section>
+    ))
+  }
 </BaseLayout>
 
 <style>
-  .intro {
-    margin-top: 16px;
+  .theme {
+    margin-top: 44px;
+  }
+
+  /* Optional figure on the left, text on the right. */
+  .theme-body {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .theme-image {
+    flex: 0 0 220px;
+    border-radius: var(--radius-item);
+    object-fit: cover;
+  }
+
+  .papers {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .papers .eyebrow {
+    margin-bottom: 4px;
   }
 </style>

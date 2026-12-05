@@ -1,0 +1,39 @@
+# Your projects: one box each, one per row, in the order written here.
+#
+# - title: Project name
+#   period: 2024–present                 # optional
+#   description: >
+#     Two or three sentences about the project.
+#   image: /images/projects/example.png  # optional: put the file in public/images/projects/
+#   tags: [Python, Evolutionary Game Theory]   # optional
+#   links:                               # optional: buttons that open in a new tab
+#     - label: Code
+#       url: https://github.com/...
+#     - label: Website
+#       url: https://...
+#   progress: 15                         # optional: 0 to 100, shows a donut on the right
+#   goal: MVP                            # optional: text in the centre of the donut
+
+- title: "LisHABM"
+  period: "2025–present"
+  description: >
+    Agent-based simulation of the housing market in Lisbon's Metropolitan Area. It simulates the interactions between households, dwellings, developers, and market mechanisms over time, built to analyze public policies and test scenarios.
+  tags: ["Agent-Based Model", "Simulation", "Housing Market"]
+  links:
+    - label: Code
+      url: https://github.com/antoniomf97/LisHABM
+  progress: 15
+  goal: "MVP"
+
+- title: "OECD Social Intelligence 5-Level Model"
+  period: "2023-2024"
+  description: >
+    We propose 5-level scale to classify AI agents' social intelligence, helping developers target specific capabilities and establishing guidelines for ethical AI interactions in social environments. Additionally, we propose an organizational model to structure social intelligence in artificial agents.
+  tags: ["Social Intelligence", "Artificial Intelligence"]
+  links:
+    - label: Report
+      url: "/files/oecd.pdf"
+    - label: Poster
+      url: "/files/oecdposter.pdf"
+  progress: 100
+  goal: "V1"

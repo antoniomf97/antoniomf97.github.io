@@ -1,0 +1,33 @@
+# Courses you have taught or assisted. They appear in this order, so put the
+# most recent first.
+#
+# - course: Course name
+#   institution: Instituto Superior Técnico
+#   role: Teaching Assistant          # Lecturer, Lab instructor...
+#   url: https://...                  # optional: general course page (the title links here)
+#   description: One short line       # optional
+#   periods:                          # one or more, most recent first
+#     - term: 2024/25, 1st semester
+#       url: https://...              # optional: that year's course page
+#     - term: 2023/24, 1st semester
+
+- course: "Artificial Intelligence"
+  institution: Instituto Superior Técnico
+  role: "Teaching Assistant"
+  description: "Helped with exercises, project support, and student evaluation."
+  periods:
+    - term: "2023/24, 2nd semester"
+      url: https://fenix.tecnico.ulisboa.pt/disciplinas/IArt33/2023-2024/2-semestre
+    - term: "2024/25, 2nd semester"
+      url: https://fenix.tecnico.ulisboa.pt/disciplinas/IArt336/2024-2025/2-semestre
+    - term: "2025/26, 2nd semester"
+      url: https://fenix.tecnico.ulisboa.pt/disciplinas/IArt33610/2025-2026/2-semestre
+- course: "Complex Network Science"
+  institution: Instituto Superior Técnico
+  role: "Teaching Assistant"
+  description: "Helped with project support and student evaluation."
+  periods:
+    - term: "2023/24, 2nd semester"
+      url: https://fenix.tecnico.ulisboa.pt/disciplinas/ARC/2023-2024/1-semestre
+    - term: "2024/25, 2nd semester"
+      url: https://fenix.tecnico.ulisboa.pt/disciplinas/ARC11/2024-2025/1-semestre

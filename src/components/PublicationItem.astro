@@ -1,5 +1,5 @@
 ---
-/* One publication: title, authors (your name in bold), venue and link buttons. */
+/* One publication: title, authors (your name in bold), venue, DOI and link buttons. */
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -24,19 +24,39 @@ const typeLabels = {
 
 const linkLabels = {
   pdf: 'PDF',
-  bibtex: 'BibTeX',
-  doi: 'DOI',
   code: 'Code',
   slides: 'Slides',
   video: 'Video',
   website: 'Website',
 };
 
+// These buttons open in a new browser tab. Add other keys (e.g. 'code') to include them.
+const NEW_TAB = new Set(['pdf']);
+
 const links = (Object.keys(linkLabels) as (keyof typeof linkLabels)[])
   .filter((key) => pub.links[key])
-  .map((key) => ({ label: linkLabels[key], href: pub.links[key]! }));
+  .map((key) => ({ label: linkLabels[key], href: pub.links[key]!, newTab: NEW_TAB.has(key) }));
 
 const teaser = showTeaser ? pub.teaser : undefined;
+
+// Long author lists start collapsed: the first few names, plus yours wherever
+// it is, with "…" for the gaps and a button that shows everyone.
+const COLLAPSE_OVER = 5; // collapse when there are more authors than this
+const SHOW_FIRST = 3; // names always shown at the start
+
+const isMe = (name: string) => highlight.includes(name);
+const collapsible = pub.authors.length > COLLAPSE_OVER;
+const shown = pub.authors.map((name, i) => i < SHOW_FIRST || isMe(name));
+const hiddenCount = shown.filter((s) => !s).length;
+
+type Segment = { name: string } | { gap: true };
+const shortList: Segment[] = [];
+pub.authors.forEach((name, i) => {
+  if (shown[i]) shortList.push({ name });
+  else if (!('gap' in (shortList.at(-1) ?? {}))) shortList.push({ gap: true });
+});
+// A trailing gap is replaced by the "+N more" button.
+if (shortList.length && 'gap' in shortList[shortList.length - 1]) shortList.pop();
 ---
 
 <article class:list={['pub', { 'with-teaser': teaser }]} data-type={pub.type}>
@@ -44,30 +64,137 @@ const teaser = showTeaser ? pub.teaser : undefined;
   <div class="body">
     {showType && <span class="type">{typeLabels[pub.type]}</span>}
     <h3 class="title">{pub.title}</h3>
-    <p class="authors">
-      {
-        pub.authors.map((author, i) => (
-          <>
-            {i > 0 && ', '}
-            {highlight.includes(author) ? <strong>{author}</strong> : author}
-          </>
-        ))
-      }
-    </p>
+    {
+      collapsible ? (
+        <p class="authors">
+          <span data-authors-short>
+            {shortList.map((seg, i) => (
+              <>
+                {i > 0 && ', '}
+                {'gap' in seg ? '…' : isMe(seg.name) ? <strong>{seg.name}</strong> : seg.name}
+              </>
+            ))}
+            {', '}
+            <button type="button" class="link-button" data-authors-toggle aria-expanded="false" aria-label={`Show all ${pub.authors.length} authors`}>
+              +{hiddenCount} more
+            </button>
+          </span>
+          <span data-authors-full hidden>
+            {pub.authors.map((name, i) => (
+              <>
+                {i > 0 && ', '}
+                {isMe(name) ? <strong>{name}</strong> : name}
+              </>
+            ))}{' '}
+            <button type="button" class="link-button" data-authors-toggle aria-expanded="true">
+              show less
+            </button>
+          </span>
+        </p>
+      ) : (
+        <p class="authors">
+          {pub.authors.map((name, i) => (
+            <>
+              {i > 0 && ', '}
+              {isMe(name) ? <strong>{name}</strong> : name}
+            </>
+          ))}
+        </p>
+      )
+    }
     <p class="venue"><em>{pub.venue}</em> · {pub.year}</p>
     {
-      links.length > 0 && (
+      pub.links.doi && (
+        <p class="doi">
+          DOI:{' '}
+          <a href={`https://doi.org/${pub.links.doi}`} target="_blank" rel="noopener">
+            {pub.links.doi}
+          </a>
+        </p>
+      )
+    }
+    {
+      (links.length > 0 || pub.bibtex) && (
         <div class="actions">
           {links.map((link) => (
-            <a class="pill-button" href={link.href}>
+            <a
+              class="pill-button"
+              href={link.href}
+              target={link.newTab ? '_blank' : undefined}
+              rel={link.newTab ? 'noopener' : undefined}
+            >
               {link.label}
             </a>
           ))}
+          {pub.bibtex && (
+            <button type="button" class="pill-button" data-bibtex-toggle aria-expanded="false">
+              BibTeX
+            </button>
+          )}
+        </div>
+      )
+    }
+    {
+      pub.bibtex && (
+        <div class="bibtex" data-bibtex hidden>
+          <div class="bibtex-head">
+            <span class="eyebrow">BibTeX</span>
+            <button type="button" class="pill-button" data-bibtex-copy>
+              Copy
+            </button>
+          </div>
+          <pre><code>{pub.bibtex.trim()}</code></pre>
         </div>
       )
     }
   </div>
 </article>
+
+<script>
+  // Expand or collapse a long author list. One listener handles every paper on the page.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-authors-toggle]');
+    if (!button) return;
+    const list = button.closest('.authors');
+    const short = list?.querySelector<HTMLElement>('[data-authors-short]');
+    const full = list?.querySelector<HTMLElement>('[data-authors-full]');
+    if (!short || !full) return;
+    const expand = full.hidden;
+    short.hidden = expand;
+    full.hidden = !expand;
+    // Move keyboard focus to the button that is now visible.
+    (expand ? full : short).querySelector<HTMLButtonElement>('[data-authors-toggle]')?.focus();
+  });
+
+  // BibTeX: the button shows or hides the entry; "Copy" puts it on the clipboard.
+  document.addEventListener('click', async (event) => {
+    const target = event.target as HTMLElement;
+
+    const toggle = target.closest<HTMLButtonElement>('[data-bibtex-toggle]');
+    if (toggle) {
+      const panel = toggle.closest('article')?.querySelector<HTMLElement>('[data-bibtex]');
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      return;
+    }
+
+    const copy = target.closest<HTMLButtonElement>('[data-bibtex-copy]');
+    if (copy) {
+      const code = copy.closest('[data-bibtex]')?.querySelector('code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = 'Copied!';
+      } catch {
+        // Clipboard blocked: select the text so Ctrl+C works.
+        getSelection()?.selectAllChildren(code);
+        copy.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (copy.textContent = 'Copy'), 2000);
+    }
+  });
+</script>
 
 <style>
   .pub {
@@ -77,12 +204,17 @@ const teaser = showTeaser ? pub.teaser : undefined;
     border-top: 1px solid var(--color-line);
   }
 
+  /* The paper's figure: shown whole (never cropped) in a white box, so plots
+     with white backgrounds also look right in dark mode. */
   .teaser {
-    flex: 0 0 176px;
-    height: 112px;
+    flex: 0 0 160px;
+    width: 160px;
+    height: 160px;
+    padding: 6px;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-item);
-    object-fit: cover;
-    background: var(--color-tint);
+    background: #ffffff;
+    object-fit: contain;
   }
 
   .body {
@@ -96,10 +228,12 @@ const teaser = showTeaser ? pub.teaser : undefined;
 
   .type {
     margin-bottom: 4px;
-    padding: 3px 10px;
+    padding: 2px 10px;
+    border: 1px solid var(--color-detail);
     border-radius: var(--radius-pill);
-    background: var(--color-tint);
-    color: var(--color-accent);
+    /* Light orange (defined in global.css; adapts to dark mode). */
+    background: var(--color-detail-soft);
+    color: var(--color-ink);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -113,7 +247,8 @@ const teaser = showTeaser ? pub.teaser : undefined;
   }
 
   .authors,
-  .venue {
+  .venue,
+  .doi {
     font-size: 15px;
     line-height: 1.5;
     color: var(--color-muted);
@@ -124,10 +259,48 @@ const teaser = showTeaser ? pub.teaser : undefined;
     font-weight: 600;
   }
 
+  .doi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0px; /*easy to click*/
+    overflow-wrap: anywhere;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
+  }
+
+  /* BibTeX button looks "pressed" while its box is open. */
+  .actions [aria-expanded='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-tint);
+    font-weight: 600;
+  }
+
+  /* The BibTeX box: full width under the buttons, monospace, scrolls sideways if needed. */
+  .bibtex {
+    align-self: stretch;
+    margin-top: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-item);
+    background: var(--color-ground);
+  }
+
+  .bibtex-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 0 16px;
+  }
+
+  .bibtex pre {
+    margin: 0;
+    padding: 8px 16px 16px;
+    overflow-x: auto;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--color-ink);
   }
 </style>

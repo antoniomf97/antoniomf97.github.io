@@ -29,15 +29,83 @@ const current = normalize(Astro.url.pathname);
       })
     }
   </ul>
+
+  <!-- Light/dark switch. Shows a moon in light mode and a sun in dark mode. -->
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch colour theme">
+    <svg class="icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+    </svg>
+    <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+  </button>
 </nav>
+
+<script>
+  // Switch theme on click and remember the choice for the next visit.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const updateLabel = () => {
+    const label = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    button?.setAttribute('aria-label', label);
+    button?.setAttribute('title', label);
+  };
+
+  // While switching, <html> gets the "theme-changing" class, which turns on the
+  // colour fade in global.css. It stays for --theme-fade (set in global.css).
+  // Skipped if the visitor prefers reduced motion.
+  let fadeTimer: number | undefined;
+
+  /** --theme-fade in milliseconds ("1s" → 1000, "800ms" → 800). */
+  const fadeMs = () => {
+    const value = getComputedStyle(root).getPropertyValue('--theme-fade').trim();
+    const number = parseFloat(value) || 0;
+    return value.endsWith('ms') ? number : number * 1000;
+  };
+
+  const setTheme = (theme: 'light' | 'dark') => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-changing');
+      window.clearTimeout(fadeTimer);
+      fadeTimer = window.setTimeout(() => root.classList.remove('theme-changing'), fadeMs());
+    }
+    root.dataset.theme = theme;
+    updateLabel();
+  };
+
+  updateLabel();
+
+  button?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+
+  // If the visitor never chose, follow their system setting when it changes.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (!saved) setTheme(event.matches ? 'dark' : 'light');
+  });
+</script>
 
 <style>
   .nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 8px;
     border-radius: var(--radius-nav);
   }
 
   ul {
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -48,6 +116,7 @@ const current = normalize(Astro.url.pathname);
   }
 
   .link {
+    position: relative;
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -56,16 +125,59 @@ const current = normalize(Astro.url.pathname);
     color: var(--color-ink);
     font-size: 15px;
     font-weight: 500;
-  }
-
-  .link:hover {
-    background: var(--color-ground);
     text-decoration: none;
   }
 
+  .link:hover {
+    background: var(--color-detail-soft);
+    box-shadow: none;
+  }
+
   .link.active {
-    background: var(--color-tint);
-    color: var(--color-accent);
     font-weight: 600;
+  }
+
+  /* Blue bar under the current page's name. */
+  .link.active::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  .theme-toggle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-item);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-detail);
+    background: var(--color-detail-soft);
+  }
+
+  .icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .icon-moon {
+    display: none;
   }
 </style>

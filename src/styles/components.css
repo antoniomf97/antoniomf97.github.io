@@ -1,0 +1,131 @@
+/*
+ * Shared building blocks: classes used on more than one page.
+ * Styles used by a single component stay inside that .astro file.
+ */
+
+/* A card: the sidebar, nav bar and content area. */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel); /* blue glow, set in tokens.css */
+}
+
+/* Page and section headings */
+.page-title {
+  font-size: 30px;
+}
+
+/* First block under a page title. */
+.page-intro {
+  margin-top: 16px;
+}
+
+.section + .section {
+  margin-top: 44px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* Running text (About, Research) */
+.prose p {
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.prose p + p {
+  margin-top: 16px;
+}
+
+/* Small text helpers */
+.muted {
+  color: var(--color-muted);
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Interest tags */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Rounded buttons: PDF, BibTeX, filters, Copy */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: 500 14px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill-button:hover {
+  border-color: var(--color-detail);
+  background: var(--color-detail-soft);
+  box-shadow: none;
+}
+
+.pill-button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-tint);
+  font-weight: 600;
+}
+
+/* Orange variant: class="pill-button pill-orange" (Projects links, CV download).
+   The text stays dark ink for contrast; only border and background are orange.
+   Hover makes the orange stronger. */
+.pill-button.pill-orange {
+  border-color: var(--color-detail);
+  background: var(--color-detail-soft);
+}
+
+.pill-button.pill-orange:hover {
+  background: color-mix(in srgb, var(--color-detail) 30%, var(--color-panel));
+}
+
+/*
+ * Blue dot before a date or period (News, Teaching). It turns orange while a
+ * link in the same row is hovered.
+ * Use: class="dot" on the element that gets the dot; if the link isn't inside
+ * it, put class="dot-row" on the element that holds both.
+ */
+.dot::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: middle;
+}
+
+.dot:has(a:hover)::before,
+.dot-row:has(a:hover) .dot::before {
+  background: var(--color-detail);
+}

@@ -7,52 +7,178 @@
 #   year: 2026
 #   type: journal            # journal | conference | preprint | thesis | other
 #   selected: true           # optional: also show it on the home page
-#   teaser: /images/papers/example.png   # optional: figure for the home page
+#   teaser: /images/example.png        # optional: figure, file in public/images/
+#   bibtex: |                # optional: the BibTeX entry, indented under "bibtex: |"
+#     @article{key,
+#       title = {...},
+#     }
 #   links:                   # all optional
-#     pdf: /files/papers/example.pdf     # files go in public/files/...
-#     bibtex: /files/papers/example.bib
-#     doi: https://doi.org/...
+#     pdf: /files/example.pdf            # files go in public/files/
+#     doi: 10.1000/xyz123                # only the number; the site adds https://doi.org/
 #     code: https://github.com/...
 #     slides: ...
 #     video: ...
 #     website: ...
 
-- title: "[Paper title]"
-  authors: ["[Co-author]", António Fernandes, "[Co-author]"]
-  venue: "[Journal name]"
-  year: 2026
-  type: journal
+- title: "Counterfactual Thinking in Stochastic Dynamics of Cooperation"
+  authors: [António M. Fernandes, Francisco C. Santos, Ana Paiva]
+  venue: "ECAI, Santiago de Compostela"
+  year: 2024
+  type: conference
   selected: true
+  teaser: "/images/ct_teaser.png"
   links:
-    pdf: "#"
-    bibtex: "#"
-    doi: "#"
+    pdf: "/files/FAIA240902.pdf"
+    doi: "10.3233/FAIA240902"
+  bibtex: |
+    @inproceedings{fernandes2024counterfactual,
+      title     = {Counterfactual Thinking in Stochastic Dynamics of Cooperation},
+      author    = {Fernandes, Ant{\'o}nio M. and Santos, Francisco C. and Paiva, Ana},
+      booktitle = {ECAI 2024},
+      series    = {Frontiers in Artificial Intelligence and Applications},
+      publisher = {IOS Press},
+      year      = {2024},
+      doi       = {10.3233/FAIA240902}
+    }
 
-- title: "[Paper title]"
-  authors: [António Fernandes, "[Co-author]", "[Co-author]"]
-  venue: "[arXiv / bioRxiv / SSRN]"
-  year: 2026
-  type: preprint
-  links:
-    pdf: "#"
-    code: "#"
-
-- title: "[Paper title]"
-  authors: ["[Co-author]", António Fernandes]
-  venue: "[Conference name], [City]"
+- title: "Can Media Act as a Soft Regulator of Safe AI Development? A Game Theoretical Analysis"
+  authors:
+    - Henrique Correia da Fonseca
+    - António M. Fernandes
+    - Zhao Song
+    - Theodor Cimpeanu
+    - Nataliya Balabanova
+    - Adeela Bashir
+    - Paolo Bova
+    - Alessio Buscemi
+    - Alessandro Di Stefano
+    - Manh Hong Duong
+    - Elias Fernández Domingos
+    - Ndidi Bianca Ogbo
+    - Simon T. Powers
+    - Daniele Proverbio
+    - Zia Ush Shamszaman
+    - Fernando P. Santos
+    - The Anh Han
+    - Marcus Krellner
+  venue: "Artificial Life Conference Proceedings 37, Kyoto"
   year: 2025
   type: conference
   selected: true
+  teaser: "/images/can_media_teaser.png"
   links:
-    pdf: "#"
-    bibtex: "#"
-    slides: "#"
+    pdf: "/files/isal.a.918.pdf"
+    doi: "10.1162/ISAL.a.918"
+  bibtex: |
+    @inproceedings{correiadafonseca2025media,
+      title     = {Can Media Act as a Soft Regulator of Safe AI Development? A Game Theoretical Analysis},
+      author    = {Correia da Fonseca, Henrique and Fernandes, Ant{\'o}nio and Song, Zhao and Cimpeanu, Theodor and Balabanova, Nataliya and Bashir, Adeela and Bova, Paolo and Buscemi, Alessio and Di Stefano, Alessandro and Duong, Manh Hong and Fernandez Domingos, Elias and Ogbo, Ndidi Bianca and Powers, Simon T. and Proverbio, Daniele and Shamszaman, Zia Ush and Santos, Fernando P. and Han, The Anh and Krellner, Marcus},
+      booktitle = {ALIFE 2025: Ciphers of Life: Proceedings of the Artificial Life Conference 2025},
+      volume    = {37},
+      pages     = {90},
+      publisher = {MIT Press},
+      year      = {2025},
+      doi       = {10.1162/isal.a.918}
+    }
 
-- title: "[Paper title]"
-  authors: ["[Co-author]", "[Co-author]", António Fernandes]
-  venue: "[Journal name]"
+- title: "Media and responsible AI governance: a game-theoretic and LLM analysis"
+  authors:
+    - Nataliya Balabanova
+    - Adeela Bashir
+    - Paolo Bova
+    - Alessio Buscemi
+    - Theodor Cimpeanu
+    - Henrique Correia da Fonseca
+    - Alessandro Di Stefano
+    - Manh Hong Duong
+    - Elias Fernández Domingos
+    - António M. Fernandes
+    - The Anh Han
+    - Marcus Krellner
+    - Ndidi Bianca Ogbo
+    - Simon T. Powers
+    - Daniele Proverbio
+    - Fernando P. Santos
+    - Zia Ush Shamszaman
+    - Zhao Song
+  venue: "arXiv"
   year: 2025
-  type: journal
+  type: preprint
+  selected: false
+  teaser: "/images/media_teaser.png"
   links:
-    pdf: "#"
-    doi: "#"
+    pdf: "/files/2503.09858v1.pdf"
+    doi: "10.48550/arXiv.2503.09858"
+  bibtex: |
+    @misc{balabanova2025media,
+      title         = {Media and responsible AI governance: a game-theoretic and LLM analysis},
+      author        = {Balabanova, Nataliya and Bashir, Adeela and Bova, Paolo and Buscemi, Alessio and Cimpeanu, Theodor and Correia da Fonseca, Henrique and Di Stefano, Alessandro and Duong, Manh Hong and Fernandez Domingos, Elias and Fernandes, Ant{\'o}nio M. and Han, The Anh and Krellner, Marcus and Ogbo, Ndidi Bianca and Powers, Simon T. and Proverbio, Daniele and Santos, Fernando P. and Shamszaman, Zia Ush and Song, Zhao},
+      year          = {2025},
+      eprint        = {2503.09858},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.AI},
+      doi           = {10.48550/arXiv.2503.09858},
+      url           = {https://arxiv.org/abs/2503.09858}
+    }
+
+- title: "Do LLMs trust AI regulation? Emerging behaviour of game-theoretic LLM agents"
+  authors:
+    - Alessio Buscemi
+    - Daniele Proverbio
+    - Paolo Bova
+    - Nataliya Balabanova
+    - Adeela Bashir
+    - Theodor Cimpeanu
+    - Henrique Correia da Fonseca
+    - Manh Hong Duong
+    - Elias Fernández Domingos
+    - António M. Fernandes
+    - Marcus Krellner
+    - Ndidi Bianca Ogbo
+    - Simon T. Powers
+    - Fernando P. Santos
+    - Zia Ush Shamszaman
+    - Zhao Song
+    - Alessandro Di Stefano
+    - The Anh Han
+  venue: "arXiv"
+  year: 2025
+  type: preprint
+  selected: false
+  teaser: "/images/llm_teaser.png"
+  links:
+    pdf: "/files/2504.08640v1.pdf"
+    doi: "10.48550/arXiv.2504.08640"
+  bibtex: |
+    @misc{buscemi2025llms,
+      title         = {Do LLMs trust AI regulation? Emerging behaviour of game-theoretic LLM agents},
+      author        = {Buscemi, Alessio and Proverbio, Daniele and Bova, Paolo and Balabanova, Nataliya and Bashir, Adeela and Cimpeanu, Theodor and Correia da Fonseca, Henrique and Duong, Manh Hong and Fernandez Domingos, Elias and Fernandes, Ant{\'o}nio M. and Krellner, Marcus and Ogbo, Ndidi Bianca and Powers, Simon T. and Santos, Fernando P. and Shamszaman, Zia Ush and Song, Zhao and Di Stefano, Alessandro and Han, The Anh},
+      year          = {2025},
+      eprint        = {2504.08640},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.AI},
+      doi           = {10.48550/arXiv.2504.08640},
+      url           = {https://arxiv.org/abs/2504.08640}
+    }
+
+- title: "The prospect of a fair outcome triggers prosocial behaviour in the Centipede Game"
+  authors: [Marco Saponara, António M. Fernandes, Elias Fernández Domingos, Ana Paiva, Tom Lenaerts]
+  venue: "arXiv"
+  year: 2026
+  type: preprint
+  selected: false
+  teaser: "/images/centipede_teaser.png"
+  links:
+    pdf: "/files/2609.39426v1.pdf"
+    doi: "10.48550/arXiv.2609.39426"
+  bibtex: |
+    @misc{saponara2026prospect,
+      title         = {The prospect of a fair outcome triggers prosocial behaviour in the Centipede Game},
+      author        = {Saponara, Marco and Fernandes, Ant{\'o}nio M. and Fern{\'a}ndez Domingos, Elias and Paiva, Ana and Lenaerts, Tom},
+      year          = {2026},
+      eprint        = {2609.39426},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.GT},
+      doi           = {10.48550/arXiv.2609.39426},
+      url           = {https://arxiv.org/abs/2609.39426}
+    }

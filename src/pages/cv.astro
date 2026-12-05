@@ -1,16 +1,156 @@
 ---
+/* CV page: everything comes from src/data/cv.yaml, except the publications
+   count, which is worked out from src/data/publications.yaml. */
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cv = (await getEntry('cv', 'cv'))!.data;
+const publicationCount = (await getCollection('publications')).length;
+
+// The page's sections, top to bottom. The timeline ones share one layout;
+// Publications (entries: null) is a short line drawn separately.
+const sections = [
+  { heading: 'Positions', entries: cv.positions },
+  { heading: 'Education', entries: cv.education },
+  { heading: 'Research experience', entries: cv.research },
+  { heading: 'Publications', entries: null },
+  { heading: 'Talks and events', entries: cv.events },
+];
 ---
 
 <BaseLayout title="CV">
-  <h1 class="page-title">CV</h1>
-  <div class="prose intro">
-    <p>[A short summary of your education and positions. Once you add your CV as public/files/cv.pdf, link it here.]</p>
+  <div class="cv-header">
+    <div>
+      <h1 class="page-title">CV</h1>
+      {cv.updated && <p class="muted updated">Last updated {cv.updated}</p>}
+    </div>
+    {/* Only shown once `pdf` is set in cv.yaml */}
+    {cv.pdf && (
+      <a class="pill-button pill-orange" href={cv.pdf} target="_blank" rel="noopener">
+        Download PDF
+      </a>
+    )}
   </div>
+
+  {sections.map(({ heading, entries }) =>
+    entries === null ? (
+      <section class="section">
+        <h2 class="section-title">{heading}</h2>
+        <p class="note">
+          {publicationCount} papers and preprints. <a href="/publications">See all publications</a>
+        </p>
+      </section>
+    ) : entries.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">{heading}</h2>
+        <ul class="entries">
+          {entries.map((entry) => (
+            <li class="row">
+              <p class="dot period">{entry.period}</p>
+              <div>
+                <p class="entry-title">{entry.title}</p>
+                <p class="muted place">{entry.place}</p>
+                {/* set:html lets links written in the YAML work; only put your own text there */}
+                {entry.note && <p class="note" set:html={entry.note} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  )}
+
+  {(cv.skills.length > 0 || cv.languages.length > 0) && (
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <ul class="entries skills">
+        {cv.skills.map((group) => (
+          <li class="row">
+            <p class="muted label">{group.label}</p>
+            <div class="tags">
+              {group.items.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </li>
+        ))}
+        {cv.languages.length > 0 && (
+          <li class="row">
+            <p class="muted label">Languages</p>
+            <p class="note">{cv.languages.join(' · ')}</p>
+          </li>
+        )}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
-  .intro {
-    margin-top: 16px;
+  /* Title on the left, Download button on the right. */
+  .cv-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .updated {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills {
+    gap: 14px;
+  }
+
+  /* Each entry: date column on the left, details on the right. */
+  .row {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .period,
+  .label {
+    padding-top: 2px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  /* Labels next to tags line up with the tag text. */
+  .skills .label {
+    padding-top: 6px;
+  }
+
+  .entry-title {
+    font-weight: 600;
+  }
+
+  .place {
+    font-size: 15px;
+  }
+
+  .note {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .skills .note {
+    margin-top: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 </style>

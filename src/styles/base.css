@@ -1,0 +1,111 @@
+/*
+ * Base: how plain HTML elements look everywhere (page, headings, links,
+ * images, keyboard focus), plus the light/dark fade.
+ */
+
+/* Colour fade between light and dark, lasting --theme-fade. Only active while
+   switching (Nav.astro adds the class for that long), so hovers and page loads
+   stay instant. */
+html.theme-changing,
+html.theme-changing *,
+html.theme-changing *::before,
+html.theme-changing *::after {
+  transition:
+    background-color var(--theme-fade) ease,
+    color var(--theme-fade) ease,
+    border-color var(--theme-fade) ease,
+    text-decoration-color var(--theme-fade) ease,
+    box-shadow var(--theme-fade) ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+/*
+ * Links: text keeps the normal colour; a blue underline marks them.
+ * On hover: orange underline and a light orange background.
+ *
+ * .link-button: a <button> that looks like a link ("+N more", "show less").
+ * .tall-link:   a link with a tall click area; the hover highlight goes on the
+ *               <span> inside it so it hugs the text ("All publications →").
+ */
+a,
+.link-button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+a:hover,
+.link-button:hover,
+.tall-link:hover > span {
+  text-decoration-color: var(--color-detail);
+  background: var(--color-detail-soft);
+  /* A 3px ring of the same colour pads the highlight without moving the text. */
+  box-shadow: 0 0 0 3px var(--color-detail-soft);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tall-link:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.tall-link > span {
+  border-radius: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-detail);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}

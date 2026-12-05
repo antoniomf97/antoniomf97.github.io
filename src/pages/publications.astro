@@ -35,7 +35,7 @@ const filters = (Object.keys(filterLabels) as (keyof typeof filterLabels)[]).fil
       {
         scholar && (
           <>
-            The full list is also on <a href={scholar.url}>Google Scholar</a>.
+            See the full list also on <a href={scholar.url}>Google Scholar</a>.
           </>
         )
       }
@@ -64,7 +64,7 @@ const filters = (Object.keys(filterLabels) as (keyof typeof filterLabels)[]).fil
           {pubs
             .filter((pub) => pub.year === year)
             .map((pub) => (
-              <PublicationItem pub={pub} highlight={highlight} showType />
+              <PublicationItem pub={pub} highlight={highlight} showType showTeaser />
             ))}
         </section>
       ))

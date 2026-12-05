@@ -34,6 +34,20 @@ const lastUpdated = now.toLocaleDateString('en-GB', { month: 'long', year: 'nume
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Pick the theme before the page is drawn, so it never flashes white:
+        the visitor's saved choice if any, otherwise their system setting. */}
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -113,6 +127,7 @@ const lastUpdated = now.toLocaleDateString('en-GB', { month: 'long', year: 'nume
     border-radius: 8px;
     background: var(--color-ink);
     color: var(--color-panel);
+    text-decoration: none;
   }
 
   .skip-link:focus {

@@ -1,0 +1,70 @@
+# Everything on the CV page. Lists appear in the order written here, so put
+# the most recent first. The Publications line counts publications.yaml for you.
+
+updated: "December 2026"          # shown as "Last updated ..."
+pdf: /files/cv.pdf              # uncomment once the file is in public/files/; shows the Download button
+
+# Each entry: period, title, place, and an optional note (links and <em> work as HTML).
+positions:
+  - period: "May 2023–present"
+    title: "Junior Researcher"
+    place: "GAIPS, INESC-ID, Lisbon"
+    note: "PhD fellow at the Center for Responsible AI (IAPMEI/PRR). Evolutionary game theory models of cooperation in hybrid human–AI populations."
+  - period: "Oct 2023–present"
+    title: "Invited Teaching Assistant"
+    place: "Instituto Superior Técnico · Artificial Intelligence, Complex Network Science"
+    note: 'Details on the <a href="/teaching">teaching page</a>.'
+  - period: "Sep 2022–May 2023"
+    title: "Innovation and Development Technician"
+    place: "INOV – INESC Inovação, Lisbon"
+  - period: "Jul 2021–Aug 2022"
+    title: "Assistant Engineer"
+    place: "NTT DATA Portugal · Digital Architecture"
+
+education:
+  - period: "Oct 2023–present"
+    title: "PhD in Computer Science and Engineering"
+    place: "Instituto Superior Técnico, University of Lisbon · Specialisation in AI and Multi-Agent Systems"
+    note: "Supervised by Rui Prada and The Anh Han."
+  - period: "Jul 2023"
+    title: "European Summer School in Artificial Intelligence (ESSAI)"
+    place: "University of Ljubljana, Slovenia"
+  - period: "2015–2021"
+    title: "Integrated MSc in Engineering Physics"
+    place: "Instituto Superior Técnico, University of Lisbon · Final grade 16/20"
+    note: "Thesis: <em>Stochastic Dynamics of Cooperation under Different Learning Rules</em>"
+
+research:
+  - period: "Mar 2025"
+    title: "Research visit"
+    place: "Teesside University, United Kingdom"
+  - period: "2019/20"
+    title: "Curricular research internship"
+    place: "INESC-MN, Lisbon"
+    note: "Built a nanoscale temperature sensor in a clean room"
+  - period: "2019/20"
+    title: "Curricular research internship"
+    place: "LIP, Lisbon"
+    note: "Built an ambient gamma-ray detector to mount on a drone." 
+
+events:
+  - period: "Oct 2024"
+    title: "Doctoral Consortium and paper presentation"
+    place: "ECAI 2024 · 27th European Conference on Artificial Intelligence"
+    note: "Attended the EDAI 2024 workshop on evolutionary dynamics in social, cooperative and hybrid AI."
+  - period: "Jun 2024"
+    title: "Responsible AI for Peace and Security Workshop"
+    place: "Instituto Superior Técnico, Lisbon"
+    note: "SIPRI and UNODA"
+  - period: "Jun 2024"
+    title: "Student volunteer, organising committee"
+    place: "4th TAILOR Conference, INESC-ID, Lisbon"
+
+# Each group: a label on the left and its tags on the right.
+skills:
+  - label: Programming
+    items: [Python, Julia, C/C++, C#, Java, Mathematica]
+  - label: Tools
+    items: [Git, Docker, Kubernetes, "Azure (AZ-900, AZ-204, AZ-400)"]
+
+languages: ["Portuguese (native)", "English (C2)", "Spanish (A2)"]

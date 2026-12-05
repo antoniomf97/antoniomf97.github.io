@@ -7,6 +7,10 @@ const profile = await getEntry('profile', 'profile');
 if (!profile) throw new Error('Missing src/data/profile.yaml');
 const p = profile.data;
 
+// The email link is written out as a row; all other links are shown as icons only.
+const emailLinks = p.links.filter((link) => link.icon === 'email');
+const iconLinks = p.links.filter((link) => link.icon !== 'email');
+
 const words = p.name.trim().split(/\s+/);
 const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
 ---
@@ -25,7 +29,7 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
 
     <div class="identity">
       <p class="name">{p.name}</p>
-      <p class="role">{p.position}<br />{p.affiliation}</p>
+      <p class="role"><strong>{p.position}</strong><br />{p.affiliation}</p>
     </div>
 
     <ul class="links" aria-label="Contact and profiles">
@@ -38,11 +42,26 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
         )
       }
       {
-        p.links.map((link) => (
+        emailLinks.map((link) => (
           <li>
-            <a class="row" href={link.url} rel="me">
+            <a class="row email" href={link.url} rel="me">
               <Icon name={link.icon} />
-              <span>{link.label}</span>
+              {/* <wbr> lets a long address break just before the "@" */}
+              <span set:html={link.label.replace('@', '<wbr>@')} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="icon-links" aria-label="Profiles">
+      {
+        iconLinks.map((link) => (
+          <li>
+            {/* No visible text, so aria-label names the link for screen readers
+                and title shows the name on hover. */}
+            <a href={link.url} rel="me" aria-label={link.label} title={link.label}>
+              <Icon name={link.icon} size={24} />
             </a>
           </li>
         ))
@@ -79,7 +98,7 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
     align-items: center;
     justify-content: center;
     background: var(--color-tint);
-    color: var(--color-accent);
+    color: var(--color-ink);
     font-family: var(--font-heading);
     font-size: 56px;
     font-weight: 600;
@@ -92,9 +111,10 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
     text-align: center;
   }
 
+  /* 22px keeps "António M. Fernandes" on one line in the card. */
   .name {
     font-family: var(--font-heading);
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -103,6 +123,12 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
     font-size: 15px;
     line-height: 1.5;
     color: var(--color-muted);
+  }
+
+  /* Your position ("PhD Candidate") in bold, main text colour. */
+  .role strong {
+    color: var(--color-ink);
+    font-weight: 600;
   }
 
   .links {
@@ -120,13 +146,59 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
     min-height: 44px;
     font-size: 15px;
     color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  /* Email link: light orange box on hover (colour from global.css), padded
+     so the text doesn't touch its edge, without moving it. */
+  a.row {
+    margin: 0 -8px;
+    padding: 0 8px;
+    border-radius: 10px;
+  }
+
+  a.row:hover {
+    box-shadow: none;
   }
 
   .row.static {
     color: var(--color-muted);
   }
 
-  .row svg {
+  /* :global is needed because the <svg> comes from the Icon component. */
+  .row :global(svg) {
     flex: none;
+  }
+
+  /* The address is too long for one line, so let it wrap. */
+  .email {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* The icon-only links, side by side and centred. */
+  .icon-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: -12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 44 px square so each icon is easy to click. */
+  .icon-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--color-ink);
+  }
+
+  /* Light orange square on hover (background colour from global.css). */
+  .icon-links a:hover {
+    box-shadow: none;
   }
 </style>

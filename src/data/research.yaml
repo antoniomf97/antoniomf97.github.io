@@ -1,0 +1,38 @@
+# The Research page.
+# intro: paragraphs at the top (each "- >" is one paragraph; HTML links work).
+# themes: one block per line of research.
+#
+# themes:
+#   - title: Name of the theme
+#     description: >
+#       Two or three sentences about it.
+#     image: /images/research/example.png   # optional: put the file in public/images/research/
+#     papers:                               # optional: exact titles from publications.yaml
+#       - Paper title
+
+intro:
+  - >
+    My PhD research looks at how AI cognition affects the evolution of cooperation in human–AI
+    hybrid populations, and at how the cognition of both humans and AI evolves in these populations.
+    Specifically, I study how AI agents with different learning rules and reasoning mechanisms
+    change how humans cooperate across different games and population structures, and whether
+    these effects hold once humans and AI change how they reason over time.
+  - >
+    Before my PhD, I worked with <a href="https://ana-paiva.com/">Ana Paiva</a> and
+    <a href="https://web.ist.utl.pt/franciscocsantos/">Francisco C. Santos</a>, and completed my
+    MSc dissertation under the supervision of Francisco C. Santos.
+
+themes:
+  - title: Counterfactual reasoning and cooperation
+    description: >
+      Humans not always follow such selfish agenda as fitness maximization, rather employing richer decision mechanisms, such as counterfactual thinking (CT): asking what would have happened had they acted differently. In this particular study, we analyze how CT agents shape the cooperative dynamics in coordination games, under well-mixed populations. We find that, while more CT can promote cooperation, the impact is non-monotonous. Additionally, while it fosters cooperation overall, it fails to do so among the counterfactual thinkers themselves.
+    papers:
+      - Counterfactual Thinking in Stochastic Dynamics of Cooperation
+
+  - title: AI governance, media and trust
+    description: >
+      Governance of AI promises transparent and trustworthy systems. However, such regulation is slow comparing to the rapid pace of AI development, thus compromising the safety of AI products. On the other hand, commentariats oversee and investigate developers, providing such information through media channels. In this study, we model the strategic interplay between AI developers, regulators, users and the media using evolutionary game theory, and also with LLM agents playing these roles. We find that the media can act as a soft regulator, investigating developers and informing users, but only when its information is reliable enough and investigation is not too costly. In LLM-based simulations, agents tend to be more distrustful than game-theoretic ones, and a virtuous feedback between users' trust and regulators' reputation emerges as key to safe AI development.
+    papers:
+      - "Can Media Act as a Soft Regulator of Safe AI Development? A Game Theoretical Analysis"
+      - "Media and responsible AI governance: a game-theoretic and LLM analysis"
+      - "Do LLMs trust AI regulation? Emerging behaviour of game-theoretic LLM agents"

@@ -5,9 +5,8 @@
 #   text: Short sentence about what happened.
 #   url: https://...          # optional: makes the text a link
 
-- date: 2026-11-01
-  text: "[Paper accepted at Venue]"
-- date: 2026-09-01
-  text: "[Gave a talk at Event]"
-- date: 2026-03-01
-  text: "[Started a new position at Institution]"
+- date: 2026-11-25
+  text: "Successfully presented the Thesis Proposal, now becoming a PhD Candidate"
+
+- date: 2025-11-1
+  text: "Started the LisHABM project"

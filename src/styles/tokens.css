@@ -1,0 +1,56 @@
+/*
+ * Design tokens: the colours, fonts and sizes used across the whole site.
+ * Change a value here and every page follows.
+ *
+ * Two themes: light (default) and dark. The dark values below override the
+ * light ones when <html data-theme="dark">. Text always uses ink/muted;
+ * the blue and orange are only for details (lines, borders, dots, outlines)
+ * and the orange Research theme titles.
+ */
+:root {
+  color-scheme: light;
+
+  /* Colours: light theme */
+  --color-ground: #eef0f3; /* page background */
+  --color-panel: #ffffff; /* cards */
+  --color-ink: #15181e; /* main text */
+  --color-muted: #575f6e; /* secondary text */
+  --color-line: #e0e3e9; /* borders and dividers */
+
+  /* Detail colours: same in both themes */
+  --color-accent: #0f9ed5; /* blue: link underlines, active nav bar, chip borders, dots */
+  --color-detail: #e97132; /* orange: type labels, hover, focus outline, theme titles */
+  --color-tint: color-mix(in srgb, var(--color-accent) 10%, var(--color-panel)); /* soft blue background */
+  --color-detail-soft: color-mix(in srgb, var(--color-detail) 15%, var(--color-panel)); /* light orange: hover, type labels */
+
+  /* Fonts */
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+
+  /* Shapes and spacing */
+  --radius-panel: 24px;
+  --radius-nav: 20px;
+  --radius-item: 14px;
+  --radius-pill: 999px;
+  --gap: 20px;
+  --page-max: 1200px;
+
+  /* Soft blue glow under the big panels (sidebar, nav bar, content).
+     The % is how strong the blue is; raise it for a stronger glow. */
+  --shadow-panel: 0 8px 28px color-mix(in srgb, var(--color-accent) 25%, transparent);
+
+  /* Motion */
+  --theme-fade: 0.5s; /* how long the light/dark switch fades (e.g. 0.5s, 2s, 800ms) */
+}
+
+/* Colours: dark theme (dark greys, white text) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ground: #121417;
+  --color-panel: #1b1e23;
+  --color-ink: #f2f3f5;
+  --color-muted: #a0a6b0;
+  --color-line: #2c3038;
+  /* Stronger glow so it still shows on the dark background */
+  --shadow-panel: 0 8px 32px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
